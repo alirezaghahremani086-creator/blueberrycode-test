@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بلوبری کد| طراحی سایت و برنامه نویسی در مشهد ‌</title>
+    <meta name="description" content="Blueberry Code؛ طراحی سایت، توسعه وب و ساخت تجربه‌های دیجیتال مدرن.">
+    <meta name="theme-color" content="#040c28">
+    <!-- فاوآیکون اصلی -->
+    <link rel="icon" type="image/png" sizes="32x32" href="images/Logo.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/Logo.png">
+
+    <!-- فاوآیکون برای دستگاه‌های اپل (Apple Touch Icon) -->
+    <link rel="apple-touch-icon" sizes="180x180" href="images/Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="resumeBg" aria-hidden="true"></canvas>
+    <!-- ================= LOADER (لوگو + بلوبری) ================= -->
+    <div class="loader" id="loader" aria-hidden="true">
+        <div class="loader-inner">
+            <svg class="loader-logo" viewBox="0 0 200 200" aria-hidden="true">
+                <defs><radialGradient id="berryGrad" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#8fe6ff"/><stop offset=".4" stop-color="#1450e6"/><stop offset="1" stop-color="#031247"/></radialGradient></defs>
+                <path class="lg-b" pathLength="1" d="M42 22 H112 C150 22 166 52 158 84 C178 98 186 150 150 176 C130 190 104 192 42 192 Z"/>
+                <path class="lg-c" pathLength="1" d="M134 72 C98 50 52 84 56 118 C60 150 100 166 136 142"/>
+                <circle class="lg-berry" cx="104" cy="126" r="27"/>
+                <path class="lg-leaf" pathLength="1" d="M72 46 C84 30 98 36 104 52 C90 62 78 58 72 46 Z"/>
+            </svg>
+            <div class="loader-bar"><span></span></div>
+            <p class="loader-text"><span id="loaderPct">0</span>%</p>
+        </div>
+    </div>
+
+    <!-- نوار پیشرفت اسکرول -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ================= HEADER ================= -->
+    <header class="header" id="siteHeader">
+        <div class="container nav">
+            <a class="brand" href="#home" aria-label="Blueberry Code">
+                <img src="images/Logo.png" alt="Blueberry Code Logo"
+                     onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='grid';" />
+                <span class="brand-fallback" aria-hidden="true">BC</span>
+                <span class="brand-name">
+                    Blueberry Code
+                    <span class="brand-caption">BLUEBERRYCODE.IR</span>
+                </span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" data-i18n="navHome">خانه</a></li>
+                <li><a href="#services" data-i18n="navServices">خدمات</a></li>
+                <li><a href="#portfolio" data-i18n="navPortfolio">نمونه‌کارها</a></li>
+                <li><a href="#skills" data-i18n="navSkills">مهارت‌ها</a></li>
+                <li><a href="#about" data-i18n="navAbout">درباره من</a></li>
+                <li><a href="resume.html" class="nav-highlight" data-i18n="navResume">📄 رزومه من</a></li>
+            </ul>
+
+            <div class="nav-actions-group">
+                <label class="language-switch">
+                    <span aria-hidden="true">🌐</span>
+                    <select id="languageSelect" aria-label="Language">
+                        <option value="fa">فارسی</option>
+                        <option value="en">English</option>
+                        <option value="ar">العربية</option>
+                    </select>
+                </label>
+                <a class="nav-cta" href="#contact">
+                    <span data-i18n="navCta">شروع یک پروژه</span>
+                    <span class="cta-arrow" aria-hidden="true">↗</span>
+                </a>
+                <button class="menu-toggle" id="menuToggle" type="button"
+                        aria-label="باز کردن منو" aria-expanded="false" aria-controls="navLinks">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ================= HERO ================= -->
+        <section class="hero" id="home">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <div class="hero-profile">
+                        <div class="hp-avatar"><img src="images/Alireza.png" alt="علیرضا قهرمانی" onerror="var p=this.parentElement;this.remove();p.classList.add('hp-fallback');p.textContent='AQ';"></div>
+                        <div>
+                            <strong class="hp-name">علیرضا قهرمانی</strong>
+                            <span class="hp-role" data-i18n="heroRole">برنامه‌نویس فول‌استک</span>
+                        </div>
+                    </div>
+                  
+                    <h1 data-i18n="heroTitle">دنیای دیجیتال،<span class="gradient-text line-two">با طعم خلاقیت</span></h1>
+                    <p class="hero-description" data-i18n="heroText">
+                        ما در Blueberry Code ایده‌ها را به تجربه‌های دیجیتال تبدیل می‌کنیم؛ از طراحی رابط‌های کاربری چشم‌نواز تا توسعه وب‌سایت‌های سریع، کاربردی و قابل اعتماد.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#portfolio"><span data-i18n="heroBtnWork">دیدن نمونه‌کارها</span> <span class="arrow">←</span></a>
+                        <a class="btn btn-quiet" href="#services"><span data-i18n="heroBtnServices">کشف خدمات</span> <span>✳</span></a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <div class="stat-icon">✧</div>
+                            <div><strong data-i18n="stat1Title">۴ پروژه</strong><small data-i18n="stat1Text">در ویترین ما</small></div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-icon">⌘</div>
+                            <div><strong data-i18n="stat2Title">کدنویسی تمیز</strong><small data-i18n="stat2Text">با توجه به جزئیات</small></div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-icon">↗</div>
+                            <div><strong data-i18n="stat3Title">طراحی واکنش‌گرا</strong><small data-i18n="stat3Text">برای همه نمایشگرها</small></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- خوشه‌ی بلوبری تعاملی: موس بلوبری‌ها را هل می‌دهد، کلیک یک بلوبری تازه می‌چیند -->
+                <div class="hero-visual berry-stage" id="berryStage">
+                    <canvas id="berryCanvas" role="img" aria-label="Blueberry cluster"></canvas>
+                    <div class="berry-counter" aria-live="polite">
+                        <span class="prompt">$</span> <span id="berryCount">git commit --berry</span>
+                    </div>
+                    <div class="berry-hint" data-i18n="berryHint">موس رو تکون بده، کلیک کن تا یه بلوبری بچینی</div>
+                    <div class="floating-chip chip-one">
+                        <div class="chip-icon">✦</div>
+                        <div><strong>Creative Design</strong><small data-i18n="chip1">ساخته‌شده با جزئیات</small></div>
+                    </div>
+                    <div class="floating-chip chip-two">
+                        <div class="chip-icon">⌘</div>
+                        <div><strong>Clean Code</strong><small data-i18n="chip2">ساختارمند و قابل توسعه</small></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SLIDER ================= -->
+        <section class="banner-slider" id="bannerSlider" aria-label="Blueberry Code highlights">
+            <div class="banner-slides">
+                <article class="banner-slide active" aria-hidden="false">
+                    <picture class="banner-picture">
+                        <source media="(max-width: 767px)" srcset="images/slider-mobile-2.svg">
+                        <img src="images/slider-desktop-2.svg" alt="Blueberry Code digital design" fetchpriority="high">
+                    </picture>
+                    <div class="banner-overlay"></div>
+                    <div class="banner-content container">
+                        <span class="banner-kicker">DESIGN · DEVELOPMENT · CREATIVITY</span>
+                        <h2 data-i18n="slideTitle1">ایده‌های متفاوت، <span>تجربه‌های ماندگار</span></h2>
+                        <p data-i18n="slideText1">طراحی و توسعه وب‌سایت‌هایی که فقط دیده نمی‌شوند؛ در ذهن می‌مانند.</p>
+                        <a href="#portfolio" class="banner-button" data-i18n="slideButton1">دیدن نمونه‌کارها ↗</a>
+                    </div>
+                </article>
+                <article class="banner-slide" aria-hidden="true">
+                    <picture class="banner-picture">
+                        <source media="(max-width: 767px)" srcset="images/slider-mobile-2.svg">
+                        <img src="images/slider-desktop-2.svg" alt="Creative digital development" loading="lazy">
+                    </picture>
+                    <div class="banner-overlay"></div>
+                    <div class="banner-content container">
+                        <span class="banner-kicker">YOUR IDEA, BUILT WITH CARE</span>
+                        <h2 data-i18n="slideTitle2">از یک ایده ساده <span>تا یک محصول واقعی</span></h2>
+                        <p data-i18n="slideText2">تجربه‌ای مدرن، سریع و واکنش‌گرا برای کسب‌وکار شما.</p>
+                        <a href="#contact" class="banner-button" data-i18n="slideButton2">با من در ارتباط باش ↗</a>
+                    </div>
+                </article>
+            </div>
+            <div class="banner-controls container">
+                <div class="banner-pagination">
+                    <button class="slider-dot active" type="button" aria-label="Slide 1" aria-current="true" data-slide="0"></button>
+                    <button class="slider-dot" type="button" aria-label="Slide 2" aria-current="false" data-slide="1"></button>
+                </div>
+                <div class="banner-arrows">
+                    <button class="slider-arrow slider-prev" type="button" aria-label="Previous slide">←</button>
+                    <span class="slide-number"><span id="slideCurrent">01</span><span class="slide-divider">/</span><span>02</span></span>
+                    <button class="slider-arrow slider-next" type="button" aria-label="Next slide">→</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SERVICES ================= -->
+        <section class="section" id="services">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <span class="eyebrow" data-i18n="servicesEyebrow">چه کاری انجام می‌دهیم؟</span>
+                    <h2 data-i18n="servicesTitle">ترکیب <span class="gradient-text">تکنولوژی و خلاقیت</span></h2>
+                    <p data-i18n="servicesText">از اولین طرح تا آخرین خط کد، تلاش می‌کنیم محصولی بسازیم که هم زیبا باشد و هم واقعاً به کار بیاید.</p>
+                </div>
+                <div class="services-grid">
+                    <article class="service-card reveal">
+                        <div class="service-icon">✧</div>
+                        <h3 data-i18n="service1Title">طراحی رابط کاربری</h3>
+                        <p data-i18n="service1Text">طراحی تجربه‌های ساده، مدرن و چشم‌نواز که استفاده از وب‌سایت را برای مخاطب لذت‌بخش می‌کنند.</p>
+                        <span class="service-tag">UI / UX Design ↗</span>
+                    </article>
+                    <article class="service-card reveal">
+                        <div class="service-icon">⌘</div>
+                        <h3 data-i18n="service2Title">توسعه وب‌سایت</h3>
+                        <p data-i18n="service2Text">ساخت وب‌سایت‌های سریع و واکنش‌گرا با ساختار مناسب، کدنویسی اصولی و قابلیت توسعه در آینده.</p>
+                        <span class="service-tag">Web Development ↗</span>
+                    </article>
+                    <article class="service-card reveal">
+                        <div class="service-icon">⚡</div>
+                        <h3 data-i18n="service3Title">بهینه‌سازی و توسعه</h3>
+                        <p data-i18n="service3Text">توجه به سرعت، تجربه موبایل، ساختار صفحات و جزئیاتی که کیفیت نهایی محصول را بهتر می‌کنند.</p>
+                        <span class="service-tag">Performance &amp; Polish ↗</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PORTFOLIO ================= -->
+        <section class="section portfolio-section" id="portfolio">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <span class="eyebrow" data-i18n="portfolioEyebrow">ویترین پروژه‌ها</span>
+                    <h2 data-i18n="portfolioTitle">چند تکه از دنیای <span class="gradient-text">Blueberry</span></h2>
+                    <p data-i18n="portfolioText">هر پروژه یک داستان متفاوت دارد. اینجا می‌توانی نگاهی به کارهایی بیندازی که ساخته‌ایم.</p>
+                </div>
+
+                <div class="pf-grid">
+                    <article class="pf-card reveal" style="--acc:#ffb35c;--acc2:#ff7a45">
+                        <div class="pf-inner">
+                            <a class="pf-shot" href="https://caferadino.ir" target="_blank" rel="noopener noreferrer" aria-label="Radino Cafeshop">
+                                <div class="pf-bar">
+                                    <span class="pf-dots"><i></i><i></i><i></i></span>
+                                    <span class="pf-url" dir="ltr"><span class="pf-lock">🔒</span>caferadino.ir</span>
+                                    <span class="pf-live"><i></i> <span data-i18n="pfLive">آنلاین</span></span>
+                                </div>
+                                <div class="pf-frame">
+                                    <img src="images/Radino.webp" alt="Radino Cafeshop" loading="lazy" decoding="async">
+                                    <div class="pf-fallback"><span>☕</span><strong>Radino Cafeshop</strong></div>
+                                    <span class="pf-shine" aria-hidden="true"></span>
+                                    <span class="pf-orb" aria-hidden="true"><span data-i18n="pfVisit">ببین</span> ↗</span>
+                                </div>
+                            </a>
+                            <div class="pf-body">
+                                <div class="pf-top">
+                                    <span class="pf-cat" data-i18n="p1Cat">فروشگاه و کافه</span>
+                                    <span class="pf-num" aria-hidden="true">01</span>
+                                </div>
+                                <h3 dir="ltr">Radino Cafeshop</h3>
+                                <p data-i18n="p1Text">پروژه‌ای با حال‌وهوای کافه؛ برای نمایش محصولات و ساخت تجربه‌ای دلنشین و ساده برای کاربران.</p>
+                                <div class="pf-foot">
+                                    <div class="pf-tags"><span>Web Design</span><span>Responsive</span></div>
+                                    <a class="pf-link" href="https://caferadino.ir" target="_blank" rel="noopener noreferrer"><span data-i18n="viewSite">مشاهده سایت</span> <span class="pf-arrow">↗</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="pf-card reveal" style="--acc:#1ee3b4;--acc2:#18c8ff">
+                        <div class="pf-inner">
+                            <a class="pf-shot" href="https://tradyar.ir" target="_blank" rel="noopener noreferrer" aria-label="Tradyar">
+                                <div class="pf-bar">
+                                    <span class="pf-dots"><i></i><i></i><i></i></span>
+                                    <span class="pf-url" dir="ltr"><span class="pf-lock">🔒</span>tradyar.ir</span>
+                                    <span class="pf-live"><i></i> <span data-i18n="pfLive">آنلاین</span></span>
+                                </div>
+                                <div class="pf-frame">
+                                    <img src="images/Tradyar.webp" alt="Tradyar" loading="lazy" decoding="async">
+                                    <div class="pf-fallback"><span>📈</span><strong>Tradyar</strong></div>
+                                    <span class="pf-shine" aria-hidden="true"></span>
+                                    <span class="pf-orb" aria-hidden="true"><span data-i18n="pfVisit">ببین</span> ↗</span>
+                                </div>
+                            </a>
+                            <div class="pf-body">
+                                <div class="pf-top">
+                                    <span class="pf-cat" data-i18n="p2Cat">پلتفرم دیجیتال</span>
+                                    <span class="pf-num" aria-hidden="true">02</span>
+                                </div>
+                                <h3 dir="ltr">Tradyar</h3>
+                                <p data-i18n="p2Text">پروژه‌ای در فضای ابزارهای دیجیتال و معامله‌گری، با تمرکز بر دسترسی راحت و نمایش منظم اطلاعات.</p>
+                                <div class="pf-foot">
+                                    <div class="pf-tags"><span>Web Development</span><span>UI Design</span></div>
+                                    <a class="pf-link" href="https://tradyar.ir" target="_blank" rel="noopener noreferrer"><span data-i18n="viewSite">مشاهده سایت</span> <span class="pf-arrow">↗</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="pf-card reveal" style="--acc:#b77dff;--acc2:#ff4d6d">
+                        <div class="pf-inner">
+                            <a class="pf-shot" href="https://khoshkkontoos.ir" target="_blank" rel="noopener noreferrer" aria-label="KhoshkKon Toos">
+                                <div class="pf-bar">
+                                    <span class="pf-dots"><i></i><i></i><i></i></span>
+                                    <span class="pf-url" dir="ltr"><span class="pf-lock">🔒</span>khoshkkontoos.ir</span>
+                                    <span class="pf-live"><i></i> <span data-i18n="pfLive">آنلاین</span></span>
+                                </div>
+                                <div class="pf-frame">
+                                    <img src="images/Toos.webp" alt="KhoshkKon Toos" loading="lazy" decoding="async">
+                                    <div class="pf-fallback"><span>✿</span><strong>KhoshkKon Toos</strong></div>
+                                    <span class="pf-shine" aria-hidden="true"></span>
+                                    <span class="pf-orb" aria-hidden="true"><span data-i18n="pfVisit">ببین</span> ↗</span>
+                                </div>
+                            </a>
+                            <div class="pf-body">
+                                <div class="pf-top">
+                                    <span class="pf-cat" data-i18n="p3Cat">وب‌سایت صنعتی</span>
+                                    <span class="pf-num" aria-hidden="true">03</span>
+                                </div>
+                                <h3 dir="ltr">KhoshkKon Toos</h3>
+                                <p data-i18n="p3Text">معرفی دستگاه‌های خشک‌کن زعفران طوس با تمرکز بر معرفی محصولات، طراحی صنعتی و تجربه کاربری.</p>
+                                <div class="pf-foot">
+                                    <div class="pf-tags"><span>ASP.NET Core</span><span>Responsive</span></div>
+                                    <a class="pf-link" href="https://khoshkkontoos.ir" target="_blank" rel="noopener noreferrer"><span data-i18n="viewSite">مشاهده سایت</span> <span class="pf-arrow">↗</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="pf-card pf-private reveal" style="--acc:#5b8cff;--acc2:#18c8ff">
+                        <div class="pf-inner">
+                            <div class="pf-shot">
+                                <div class="pf-bar">
+                                    <span class="pf-dots"><i></i><i></i><i></i></span>
+                                    <span class="pf-url" dir="ltr"><span class="pf-lock">⌘</span>repair-desk.app</span>
+                                    <span class="pf-live pf-lock-tag"><span data-i18n="p4Status">پروژه اختصاصی</span></span>
+                                </div>
+                                <div class="pf-frame">
+                                    <div class="pf-mock" aria-hidden="true">
+                                        <div class="mk-side"><b>RD</b><i class="on"></i><i></i><i></i><i></i></div>
+                                        <div class="mk-main">
+                                            <div class="mk-stats">
+                                                <div><small data-i18n="mkToday">تعمیرات امروز</small><b>24</b></div>
+                                                <div><small data-i18n="mkIncome">درآمد ماه</small><b>18.5M</b></div>
+                                                <div><small data-i18n="mkDone">تحویل به‌موقع</small><b>92%</b></div>
+                                            </div>
+                                            <div class="mk-row">
+                                                <div class="mk-chart"><i style="--h:42%"></i><i style="--h:64%"></i><i style="--h:38%"></i><i style="--h:80%"></i><i style="--h:56%"></i><i style="--h:92%"></i><i style="--h:70%"></i></div>
+                                                <ul class="mk-list">
+                                                    <li><span class="mk-dot ok"></span><span dir="ltr">iPhone 13</span><em data-i18n="mkReady">آماده</em></li>
+                                                    <li><span class="mk-dot wip"></span><span dir="ltr">Galaxy S23</span><em data-i18n="mkFixing">در حال تعمیر</em></li>
+                                                    <li><span class="mk-dot ok"></span><span dir="ltr">Redmi Note 12</span><em data-i18n="mkReady">آماده</em></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="pf-shine" aria-hidden="true"></span>
+                                </div>
+                            </div>
+                            <div class="pf-body">
+                                <div class="pf-top">
+                                    <span class="pf-cat" data-i18n="p4Cat">نرم‌افزار مدیریتی</span>
+                                    <span class="pf-num" aria-hidden="true">04</span>
+                                </div>
+                                <h3 data-i18n="p4Title">سیستم حسابداری تعمیرگاه موبایل</h3>
+                                <p data-i18n="p4Text">نرم‌افزاری جامع برای مدیریت سفارش‌های تعمیر، ثبت اطلاعات مشتریان، پیگیری وضعیت دستگاه‌ها، محاسبه هزینه قطعات و اجرت، ثبت پرداخت‌ها و مدیریت حساب‌های مالی تعمیرگاه.</p>
+                                <div class="pf-foot">
+                                    <div class="pf-tags"><span>Accounting</span><span>Repair Management</span><span>Dashboard</span></div>
+                                    <span class="pf-link pf-link-static"><span class="pf-pdot"></span> <span data-i18n="p4Status">پروژه اختصاصی</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PROCESS ================= -->
+        <section class="section" id="process">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <span class="eyebrow" data-i18n="processEyebrow">از ایده تا انتشار</span>
+                    <h2 data-i18n="processTitle">مسیر ساخت یک <span class="gradient-text">تجربه خوب</span></h2>
+                    <p data-i18n="processText">یک روند روشن کمک می‌کند ایده‌ها به محصولی قابل استفاده تبدیل شوند.</p>
+                </div>
+                <div class="process-grid" id="procGrid">
+                    <article class="process-card reveal"><h3 data-i18n="step1Title">شناخت ایده</h3><p data-i18n="step1Text">هدف، نیازها و مخاطبان پروژه را مشخص می‌کنیم.</p></article>
+                    <article class="process-card reveal"><h3 data-i18n="step2Title">طراحی تجربه</h3><p data-i18n="step2Text">ساختار صفحات و ظاهر محصول را با دقت شکل می‌دهیم.</p></article>
+                    <article class="process-card reveal"><h3 data-i18n="step3Title">توسعه و اجرا</h3><p data-i18n="step3Text">طراحی را با کد تمیز و ساختار مناسب پیاده‌سازی می‌کنیم.</p></article>
+                    <article class="process-card reveal"><h3 data-i18n="step4Title">بررسی نهایی</h3><p data-i18n="step4Text">نمایش در دستگاه‌های مختلف را بررسی و جزئیات را اصلاح می‌کنیم.</p></article>
+                </div>
+            
+                <div class="bug-hunt reveal" id="bugHunt">
+                    <div class="bh-head">
+                        <div class="bh-intro">
+                            <span class="bh-kicker">🎮 <span data-i18n="bhKicker">بازی کوچیک</span></span>
+                            <h3 data-i18n="bhTitle">باگ‌ها رو <span class="gradient-text">شکار کن</span></h3>
+                            <p data-i18n="bhText">۱۵ ثانیه وقت داری. هر باگی که توی کد پیدا شد رو بزن، قبل از اینکه فرار کنه!</p>
+                        </div>
+                        <div class="bh-hud" dir="ltr">
+                            <div><small data-i18n="bhTime">زمان</small><b id="bhTime">15.0</b></div>
+                            <div><small data-i18n="bhScore">شکار</small><b id="bhScore">0</b></div>
+                            <div><small data-i18n="bhBest">رکورد</small><b id="bhBest">0</b></div>
+                        </div>
+                    </div>
+                    <div class="bh-editor" id="bhEditor">
+                        <div class="bh-bar" dir="ltr"><i></i><i></i><i></i><span>BlueberryCode.cs</span><em id="bhStatus">● ready</em></div>
+                        <div class="bh-timebar"><i id="bhTimebar"></i></div>
+                        <div class="bh-code" id="bhCode" dir="ltr"><div class="bh-line"><span class="bh-ln">1</span><code><span class="k">public async</span> <span class="t">Task</span>&lt;<span class="t">Site</span>&gt; <span class="f">Build</span>(<span class="t">Idea</span> idea)</code></div><div class="bh-line"><span class="bh-ln">2</span><code>{</code></div><div class="bh-line"><span class="bh-ln">3</span><code>    <span class="k">var</span> design = <span class="k">await</span> ui.<span class="f">Sketch</span>(idea);</code></div><div class="bh-line"><span class="bh-ln">4</span><code>    <span class="k">var</span> api = backend.<span class="f">MapRoutes</span>(<span class="s">"/api"</span>);</code></div><div class="bh-line"><span class="bh-ln">5</span><code>    <span class="k">var</span> db = <span class="k">new</span> <span class="t">SqlServer</span>(<span class="s">"blueberry"</span>);</code></div><div class="bh-line"><span class="bh-ln">6</span><code>    <span class="c">// clean code, zero shortcuts</span></code></div><div class="bh-line"><span class="bh-ln">7</span><code>    design.<span class="f">MakeResponsive</span>(<span class="n">320</span>, <span class="n">2560</span>);</code></div><div class="bh-line"><span class="bh-ln">8</span><code>    <span class="k">await</span> tests.<span class="f">RunAll</span>();</code></div><div class="bh-line"><span class="bh-ln">9</span><code>    site.<span class="f">Optimize</span>(speed: <span class="n">100</span>);</code></div><div class="bh-line"><span class="bh-ln">10</span><code>    <span class="k">return await</span> site.<span class="f">Launch</span>(<span class="s">"🫐"</span>);</code></div><div class="bh-line"><span class="bh-ln">11</span><code>}</code></div></div>
+                        <div class="bh-overlay show" id="bhStart">
+                            <span class="bh-big" aria-hidden="true">🐛</span>
+                            <p data-i18n="bhReady">آماده‌ای؟ باگ‌ها منتظرن…</p>
+                            <button class="btn btn-primary bh-go" type="button" id="bhStartBtn"><span data-i18n="bhStart">شروع بازی</span> ▶</button>
+                        </div>
+                        <div class="bh-overlay" id="bhResult" aria-live="polite">
+                            <span class="bh-rank" id="bhRank"></span>
+                            <div class="bh-stats" dir="ltr">
+                                <div><b id="bhRCaught">0</b><small data-i18n="bhCaught">شکار</small></div>
+                                <div><b id="bhRMissed">0</b><small data-i18n="bhMissed">فراری</small></div>
+                                <div><b id="bhRAvg">0</b><small data-i18n="bhAvg">ثانیه برای هر باگ</small></div>
+                            </div>
+                            <p class="bh-versus" id="bhVersus"></p>
+                            <div class="bh-actions">
+                                <button class="btn btn-primary" type="button" id="bhAgain"><span data-i18n="bhAgain">یه دور دیگه</span> ↻</button>
+                                <a class="btn btn-quiet" href="#contact"><span data-i18n="bhHire">باگ‌ها رو بسپار به ما</span> ↗</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SKILLS ================= -->
+        <section class="section" id="skills">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <span class="eyebrow" data-i18n="skillsEyebrow">ابزارهای ما</span>
+                    <h2 data-i18n="skillsTitle">ساخته‌شده با <span class="gradient-text">تکنولوژی مناسب</span></h2>
+                    <p data-i18n="skillsText">ابزارها را متناسب با نیاز پروژه انتخاب می‌کنیم، نه فقط برای استفاده از ابزارهای جدید.</p>
+                </div>
+                <div class="tech-lab reveal" id="techLab">
+                    <div class="tl-stage">
+                        <div class="tl-orbit" id="tlOrbit">
+                            <div class="tl-ring tl-ring-outer" aria-hidden="true"></div>
+                            <div class="tl-ring tl-ring-inner" aria-hidden="true"></div>
+                            <div class="tl-core" id="tlCore" aria-hidden="true">
+                                <svg class="tl-crown" viewBox="0 0 40 20"><path d="M4 18 L9 4 L15 13 L20 2 L25 13 L31 4 L36 18 Z"/></svg>
+                                <span class="tl-core-glyph" id="tlCoreGlyph">C#</span>
+                                <span class="tl-core-name" id="tlCoreName">C#</span>
+                            </div>
+                            <div class="tl-track tl-track-outer" style="--n:5">
+                                <button class="tl-node" type="button" data-tech="html" style="--i:0"><span>&lt;/&gt;</span></button>
+                                <button class="tl-node" type="button" data-tech="css" style="--i:1"><span>{ }</span></button>
+                                <button class="tl-node" type="button" data-tech="js" style="--i:2"><span>JS</span></button>
+                                <button class="tl-node" type="button" data-tech="responsive" style="--i:3"><span>&#9638;</span></button>
+                                <button class="tl-node" type="button" data-tech="uiux" style="--i:4"><span>UX</span></button>
+                            </div>
+                            <div class="tl-track tl-track-inner" style="--n:4">
+                                <button class="tl-node" type="button" data-tech="csharp" style="--i:0"><span>C#</span></button>
+                                <button class="tl-node" type="button" data-tech="aspnet" style="--i:1"><span>.NET</span></button>
+                                <button class="tl-node" type="button" data-tech="sql" style="--i:2"><span>SQL</span></button>
+                                <button class="tl-node" type="button" data-tech="git" style="--i:3"><span>git</span></button>
+                            </div>
+                        </div>
+                        <p class="tl-hint" data-i18n="techHint">روی هر سیاره کلیک کن</p>
+                    </div>
+
+                    <div class="tl-console">
+                        <h3 class="tl-title" data-i18n="skillsIntroTitle">از رابط کاربری تا <span class="gradient-text">سمت سرور</span></h3>
+                        <div class="tl-tabs" role="group" aria-label="Layers">
+                            <button type="button" class="tl-tab active" data-layer="all" data-i18n="techTabAll">همه</button>
+                            <button type="button" class="tl-tab" data-layer="front" data-i18n="techTabFront">فرانت‌اند</button>
+                            <button type="button" class="tl-tab" data-layer="back" data-i18n="techTabBack">بک‌اند</button>
+                            <button type="button" class="tl-tab" data-layer="data" data-i18n="techTabData">دیتا و ابزار</button>
+                        </div>
+
+                        <div class="tl-readout" aria-live="polite">
+                            <div class="tl-readout-top">
+                                <strong id="tlName">C#</strong>
+                                <span class="tl-layer" id="tlLayer">بک‌اند</span>
+                            </div>
+                            <p id="tlDesc">ستون اصلی؛ کد تایپ‌امن و قابل نگهداری برای منطق جدی.</p>
+                            <div class="tl-meter" id="tlMeter">
+                                <span data-i18n="techLevel">سطح تسلط</span>
+                                <b id="tlPct">95%</b>
+                                <div class="tl-bar"><i id="tlBar"></i></div>
+                            </div>
+                        </div>
+
+                        <div class="tl-term" dir="ltr">
+                            <div class="tl-term-bar"><i></i><i></i><i></i><span>blueberry@stack:~</span></div>
+                            <div class="tl-term-body">
+                                <p class="tl-cmd"><span class="tl-prompt">$</span> <span id="tlCmd">stack inspect csharp</span><span class="tl-caret"></span></p>
+                                <pre class="tl-code" id="tlCode">public record Berry(string Name, int Sweetness);</pre>
+                            </div>
+                        </div>
+
+                        <div class="skills-note"><span>✦</span> <span data-i18n="skillsNote">طراحی واکنش‌گرا، ساختار منظم و توجه به جزئیات</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ABOUT ================= -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <span class="eyebrow" data-i18n="aboutEyebrow">آشنایی با سازنده Blueberry Code</span>
+                    <h2 data-i18n="aboutHeading">یک ذهن خلاق، هزاران <span class="gradient-text">ایده</span></h2>
+                    <p data-i18n="aboutIntro">هر خط کد فرصتی است برای ساختن چیزی بهتر؛ با یادگیری مداوم، تجربه و توجه به جزئیات.</p>
+                </div>
+                <div class="ab reveal" id="aboutLab">
+                    <aside class="ab-profile">
+                        <div class="ab-avatar-wrap">
+                            <div class="ab-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+                            <div class="ab-avatar"><img src="images/Alireza.png" alt="Alireza Ghahremani" onerror="var p=this.parentElement;this.remove();p.classList.add('ab-fallback');p.textContent='AQ';"></div>
+                        </div>
+                        <span class="ab-founder"><span aria-hidden="true">👑</span> <span data-i18n="abFounder">بنیان‌گذار Blueberry Code</span></span>
+                        <h3 data-i18n="aboutName">علیرضا قهرمانی</h3>
+                        <span class="ab-role" data-i18n="aboutRole">برنامه‌نویس فول‌استک · طراح و توسعه‌دهنده وب</span>
+                        <div class="ab-meters">
+                            <div class="ab-meter" style="--lv:5"><span data-i18n="ratingFrontend">طراحی و رابط کاربری</span><span class="ab-segs" aria-label="5/5"><i></i><i></i><i></i><i></i><i></i></span></div>
+                            <div class="ab-meter" style="--lv:4"><span data-i18n="ratingBackend">توسعه سمت سرور</span><span class="ab-segs" aria-label="4/5"><i></i><i></i><i></i><i></i><i></i></span></div>
+                            <div class="ab-meter" style="--lv:5"><span data-i18n="ratingResponsive">طراحی واکنش‌گرا</span><span class="ab-segs" aria-label="5/5"><i></i><i></i><i></i><i></i><i></i></span></div>
+                        </div>
+                    </aside>
+
+                    <div class="ab-story">
+                        <div class="ab-tabs" role="tablist">
+                            <button class="ab-tab active" type="button" role="tab" data-tab="0" aria-selected="true"><span aria-hidden="true">👋</span> <span data-i18n="abTab1">کی‌ام؟</span></button>
+                            <button class="ab-tab" type="button" role="tab" data-tab="1" aria-selected="false"><span aria-hidden="true">🛠️</span> <span data-i18n="abTab2">چی می‌سازم</span></button>
+                            <button class="ab-tab" type="button" role="tab" data-tab="2" aria-selected="false"><span aria-hidden="true">🧭</span> <span data-i18n="abTab3">چطور کار می‌کنم</span></button>
+                            <button class="ab-tab" type="button" role="tab" data-tab="3" aria-selected="false"><span aria-hidden="true">🚀</span> <span data-i18n="abTab4">انگیزه‌ام</span></button>
+                        </div>
+                        <div class="ab-panel" role="tabpanel" aria-live="polite">
+                            <span class="ab-emoji" id="abEmoji" aria-hidden="true">👋</span>
+                            <h4 id="abHead"></h4>
+                            <p id="abText"></p>
+                            <div class="ab-chips" id="abChips"></div>
+                            <div class="ab-progress" aria-hidden="true"><i id="abProg"></i></div>
+                        </div>
+                        <div class="ab-idea">
+                            <button class="ab-bulb" type="button" id="abBulb" aria-label="idea"><span>💡</span></button>
+                            <div class="ab-idea-body">
+                                <small data-i18n="abIdeaLabel">ماشین ایده‌سازی Blueberry</small>
+                                <p id="abIdea" data-i18n="abIdeaStart">روی لامپ بزن تا یه ایده‌ی تازه بگیری ✨</p>
+                                <span class="ab-count"><b id="abCount">0</b> <span data-i18n="abIdeaCount">ایده ساختی</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONTACT ================= -->
+        <section class="section contact-section" id="contact">
+            <div class="container">
+                <div class="cx reveal" id="contactLab">
+                    <div class="cx-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="cx-berries" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+                    <div class="cx-pitch">
+                        <span class="eyebrow" data-i18n="contactEyebrow">ایده بعدی از تو شروع می‌شود</span>
+                        <h2 class="cx-title" data-i18n="contactHeading">بیایید چیزی <span class="gradient-text">جذاب بسازیم</span></h2>
+                        <p class="cx-lead" data-i18n="contactText">برای همکاری، طراحی سایت یا توسعه یک ایده دیجیتال با من در ارتباط باش. خوشحال می‌شوم درباره پروژه‌ات صحبت کنیم.</p>
+
+                        <div class="cx-composer">
+                            <div class="cx-status"><i></i> <span data-i18n="cxStatus">آماده‌ی پروژه‌ی جدید</span></div>
+                            <p class="cx-ask" data-i18n="cxAsk">چی می‌خوای بسازیم؟</p>
+                            <div class="cx-chips" role="group">
+                                <button type="button" class="cx-chip" data-type="cxT1"><span>🏢</span> <span data-i18n="cxT1">وب‌سایت شرکتی</span></button>
+                                <button type="button" class="cx-chip" data-type="cxT2"><span>🛒</span> <span data-i18n="cxT2">فروشگاه اینترنتی</span></button>
+                                <button type="button" class="cx-chip" data-type="cxT3"><span>⚡</span> <span data-i18n="cxT3">وب‌اپلیکیشن</span></button>
+                                <button type="button" class="cx-chip" data-type="cxT4"><span>📊</span> <span data-i18n="cxT4">نرم‌افزار مدیریتی</span></button>
+                                <button type="button" class="cx-chip" data-type="cxT5"><span>✨</span> <span data-i18n="cxT5">بازطراحی سایت</span></button>
+                            </div>
+                            <label class="cx-note">
+                                <span class="sr-only" data-i18n="cxAsk">چی می‌خوای بسازیم؟</span>
+                                <textarea id="cxNote" rows="3" maxlength="400"></textarea>
+                            </label>
+                            <div class="cx-send">
+                                <a class="btn btn-primary" id="cxMail" href="#"><span data-i18n="cxSendMail">ارسال با ایمیل</span> ↗</a>
+                                <button class="btn btn-quiet" id="cxCopyMsg" type="button"><span data-i18n="cxCopy">کپی پیام برای تلگرام و روبیکا</span></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cx-grid">
+                        <p class="cx-or" data-i18n="cxOr">یا مستقیم پیام بده</p>
+                        <div class="cx-tile" style="--b1:#f58529;--b2:#dd2a7b">
+                            <a class="cx-link" data-contact="instagram" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram"></a>
+                            <span class="cx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="fill"/></svg></span>
+                            <span class="cx-txt"><b>Instagram</b><small class="cx-handle" data-handle="instagram" dir="ltr"></small></span>
+                            <span class="cx-arrow" aria-hidden="true">↗</span>
+                        </div>
+                        <div class="cx-tile" style="--b1:#29a9eb;--b2:#1d7fd8">
+                            <a class="cx-link" data-contact="telegram" href="#" target="_blank" rel="noopener noreferrer" aria-label="Telegram"></a>
+                            <span class="cx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 4 3 11l6 2.2M21 4l-3.2 16-8.8-6.8M21 4 9 13.2v5.3l3-3.1"/></svg></span>
+                            <span class="cx-txt"><b>Telegram</b><small class="cx-handle" data-handle="telegram" dir="ltr"></small></span>
+                            <span class="cx-arrow" aria-hidden="true">↗</span>
+                        </div>
+                        <div class="cx-tile" style="--b1:#ff5a6e;--b2:#7b5cff">
+                            <a class="cx-link" data-contact="rubika" href="#" target="_blank" rel="noopener noreferrer" aria-label="Rubika"></a>
+                            <span class="cx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 20.5 7.3v9.4L12 21.5 3.5 16.7V7.3Z"/><path d="M12 7.5 16 9.8v4.4L12 16.5 8 14.2V9.8Z" class="fill"/></svg></span>
+                            <span class="cx-txt"><b>Rubika</b><small class="cx-handle" data-handle="rubika" dir="ltr"></small></span>
+                            <span class="cx-arrow" aria-hidden="true">↗</span>
+                        </div>
+                        <div class="cx-tile" style="--b1:#3ee08f;--b2:#18b47a">
+                            <a class="cx-link" data-contact="phone" href="#" target="_blank" rel="noopener noreferrer" aria-label="Phone"></a>
+                            <span class="cx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 2.8 9.3 2c.7-.2 1.4.2 1.6.9l1.1 3.3c.2.6 0 1.2-.5 1.6l-1.7 1.3a15 15 0 0 0 5.1 5.1l1.3-1.7c.4-.5 1-.7 1.6-.5l3.3 1.1c.7.2 1.1.9.9 1.6l-.8 2.7c-.3 1-1.2 1.7-2.3 1.7C9.7 19.1 4.9 14.3 4.9 8c0-1.1.7-2 1.7-2.3Z"/></svg></span>
+                            <span class="cx-txt"><b><span data-i18n="phoneLabel">تلفن</span></b><small class="cx-handle" data-handle="phone" dir="ltr"></small></span>
+                            <button class="cx-copy" type="button" data-copy="phone"><span data-i18n="cxCopyTip">کپی</span></button>
+                        </div>
+                        <div class="cx-tile cx-wide" style="--b1:#18c8ff;--b2:#1450e6">
+                            <a class="cx-link" data-contact="email" href="#" target="_blank" rel="noopener noreferrer" aria-label="Email"></a>
+                            <span class="cx-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>
+                            <span class="cx-txt"><b><span data-i18n="emailLabel">ایمیل</span></b><small class="cx-handle" data-handle="email" dir="ltr"></small></span>
+                            <button class="cx-copy" type="button" data-copy="email"><span data-i18n="cxCopyTip">کپی</span></button>
+                        </div>
+                    </div>
+                    <div class="cx-toast" id="cxToast" role="status" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a href="#home" class="footer-brand">Blueberry <span>Code.</span><small>BLUEBERRYCODE.IR</small></a>
+            <p>© <span id="currentYear"></span> Blueberry Code · <span data-i18n="footerText">ساخته‌شده با خلاقیت و کد.</span></p>
+            <div class="footer-links">
+                <a href="#home" data-i18n="navHome">خانه</a>
+                <a href="#portfolio" data-i18n="navPortfolio">نمونه‌کارها</a>
+                <a href="#skills" data-i18n="footerTech">تکنولوژی‌ها</a>
+                <a href="#contact" data-i18n="footerContact">ارتباط</a>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" type="button" aria-label="بازگشت به بالای صفحه">↑</button>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
