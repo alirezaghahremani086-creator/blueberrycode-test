@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بلوبری کد| علیرضا قهرمانی · Blueberry Code</title>
+    <meta name="description" content="رزومه‌ی علیرضا قهرمانی، برنامه‌نویس فول‌استک: مهارت‌ها، پروژه‌ها و گواهینامه‌ها.">
+    <meta name="theme-color" content="#040c28">
+    <!-- فاوآیکون اصلی -->
+    <link rel="icon" type="image/png" sizes="32x32" href="images/Logo.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/Logo.png">
+
+    <!-- فاوآیکون برای دستگاه‌های اپل (Apple Touch Icon) -->
+    <link rel="apple-touch-icon" sizes="180x180" href="images/Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="resume-page">
+    <!-- ================= LOADER (لوگو + بلوبری) ================= -->
+    <div class="loader" id="loader" aria-hidden="true">
+        <div class="loader-inner">
+            <svg class="loader-logo" viewBox="0 0 200 200" aria-hidden="true">
+                <defs><radialGradient id="berryGrad" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#8fe6ff"/><stop offset=".4" stop-color="#1450e6"/><stop offset="1" stop-color="#031247"/></radialGradient></defs>
+                <path class="lg-b" pathLength="1" d="M42 22 H112 C150 22 166 52 158 84 C178 98 186 150 150 176 C130 190 104 192 42 192 Z"/>
+                <path class="lg-c" pathLength="1" d="M134 72 C98 50 52 84 56 118 C60 150 100 166 136 142"/>
+                <circle class="lg-berry" cx="104" cy="126" r="27"/>
+                <path class="lg-leaf" pathLength="1" d="M72 46 C84 30 98 36 104 52 C90 62 78 58 72 46 Z"/>
+            </svg>
+            <div class="loader-bar"><span></span></div>
+            <p class="loader-text"><span id="loaderPct">0</span>%</p>
+        </div>
+    </div>
+
+    <canvas id="resumeBg" aria-hidden="true"></canvas>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="نمایش مدرک">
+        <button class="lb-close" id="lbClose" type="button" aria-label="بستن">✕</button>
+        <img id="lbImg" alt="">
+    </div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <header class="header scrolled" id="siteHeader">
+        <div class="container nav">
+            <a class="brand" href="index.html" aria-label="Blueberry Code">
+                <img src="images/Logo.png" alt="Blueberry Code Logo"
+                     onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='grid';" />
+                <span class="brand-fallback" aria-hidden="true">BC</span>
+                <span class="brand-name">Blueberry Code<span class="brand-caption">BLUEBERRYCODE.IR</span></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#home" data-i18n="navHome">خانه</a></li>
+                <li><a href="index.html#services" data-i18n="navServices">خدمات</a></li>
+                <li><a href="index.html#portfolio" data-i18n="navPortfolio">نمونه‌کارها</a></li>
+                <li><a href="index.html#skills" data-i18n="navSkills">مهارت‌ها</a></li>
+                <li><a href="index.html#about" data-i18n="navAbout">درباره من</a></li>
+                <li><a href="resume.html" class="nav-highlight" data-i18n="navResume">📄 رزومه من</a></li>
+            </ul>
+            <div class="nav-actions-group">
+                <label class="language-switch">
+                    <span aria-hidden="true">🌐</span>
+                    <select id="languageSelect" aria-label="Language">
+                        <option value="fa">فارسی</option>
+                        <option value="en">English</option>
+                        <option value="ar">العربية</option>
+                    </select>
+                </label>
+                <a class="nav-cta" href="index.html#contact">
+                    <span data-i18n="rsCta">پروژه‌ات رو بفرست</span>
+                    <span class="cta-arrow" aria-hidden="true">↗</span>
+                </a>
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="navLinks">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ============ INTRO ============ -->
+        <section class="rs-hero">
+            <div class="rs-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="rs-orbit" aria-hidden="true"><span></span><span></span></div>
+            <div class="container rs-hero-grid">
+                <div class="rs-intro-col">
+                    <span class="rs-kicker"><span class="rs-live"></span> <span data-i18n="rsEyebrow">رزومه‌ی تعاملی</span></span>
+                    <h1 class="rs-name">
+                        <span class="rs-name-line" data-split="علیرضا">علیرضا</span>
+                        <span class="rs-name-line rs-name-2" data-split="قهرمانی">قهرمانی</span>
+                    </h1>
+                    <p class="rs-role-type"><span data-i18n="heroRole">برنامه‌نویس فول‌استک</span><span class="rs-caret">|</span></p>
+                    <span class="ab-founder rs-founder"><span aria-hidden="true">👑</span> <span data-i18n="abFounder">بنیان‌گذار Blueberry Code</span></span>
+                    <p class="rs-intro" data-i18n="rsIntro">من علیرضا هستم، برنامه‌نویس فول‌استک و بنیان‌گذار تیم Blueberry Code. اینجا خلاصه‌ی مهارت‌ها، پروژه‌های موفق و گواهینامه‌هامه؛ بی‌مقدمه.</p>
+                    <div class="rs-chips">
+                        <div class="rs-chip"><strong>5</strong><span data-i18n="rsChipCerts">گواهینامه</span></div>
+                        <div class="rs-chip"><strong>4</strong><span data-i18n="rsChipProjects">پروژه‌ی منتشرشده</span></div>
+                        <div class="rs-chip"><strong>C#</strong><span data-i18n="rsChipStack">ستون اصلی</span></div>
+                    </div>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#" download><span data-i18n="rsDownload">دانلود PDF</span> <span>↓</span></a>
+                        <a class="btn btn-quiet" href="index.html#contact"><span data-i18n="rsContact">ارتباط با من</span></a>
+                    </div>
+                </div>
+                <div class="rs-card-wrap">
+                    <div class="rs-card rs-tilt">
+                        <div class="rs-card-shine"></div>
+                        <div class="rs-card-top"><span class="rs-dot-g"></span><span class="rs-dot-y"></span><span class="rs-dot-r"></span><small>id.card</small></div>
+                        <div class="rs-avatar-wrap"><div class="rs-berry-ring" aria-hidden="true"><i style="--a:0deg"></i><i style="--a:72deg"></i><i style="--a:144deg"></i><i style="--a:216deg"></i><i style="--a:288deg"></i></div><div class="rs-avatar"><img src="images/alireza.png" alt="علیرضا قهرمانی" onerror="var p=this.parentElement;this.remove();p.textContent='AQ';"></div></div>
+                        <strong class="rs-card-name">علیرضا قهرمانی</strong>
+                        <span class="rs-card-role" data-i18n="heroRole">برنامه‌نویس فول‌استک</span>
+                        <span class="rs-card-founder" data-i18n="abFounder">بنیان‌گذار Blueberry Code</span>
+                        <div class="rs-card-code" dir="ltr">const dev = { name: "Alireza", stack: ["C#", "ASP.NET", "SQL"] };</div>
+                        <div class="rs-card-foot" dir="ltr"><span>blueberrycode.ir</span><span>● available</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ SKILLS ============ -->
+        <section class="section">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <span class="eyebrow" data-i18n="rsSkillsEyebrow">توانایی‌ها</span>
+                    <h2 data-i18n="rsSkillsTitle">ابزارهایی که <span class="gradient-text">هر روز</span> باهاشون کار می‌کنم</h2>
+                </div>
+                <div class="rs-skills">
+                    <div class="rs-skill reveal" style="--lvl: 95%"><div class="rs-skill-top"><strong>C#</strong><span>95%</span></div><div class="rs-bar"><i></i></div></div>
+                    <div class="rs-skill reveal" style="--lvl: 92%"><div class="rs-skill-top"><strong>ASP.NET Core</strong><span>92%</span></div><div class="rs-bar"><i></i></div></div>
+                    <div class="rs-skill reveal" style="--lvl: 88%"><div class="rs-skill-top"><strong>SQL Server</strong><span>88%</span></div><div class="rs-bar"><i></i></div></div>
+                    <div class="rs-skill reveal" style="--lvl: 90%"><div class="rs-skill-top"><strong>JavaScript</strong><span>90%</span></div><div class="rs-bar"><i></i></div></div>
+                    <div class="rs-skill reveal" style="--lvl: 96%"><div class="rs-skill-top"><strong>HTML5 · CSS3</strong><span>96%</span></div><div class="rs-bar"><i></i></div></div>
+                    <div class="rs-skill reveal" style="--lvl: 85%"><div class="rs-skill-top"><strong>UI / UX</strong><span>85%</span></div><div class="rs-bar"><i></i></div></div>
+                </div>
+                <div class="skills-list rs-pills reveal">
+                    <div class="skill-pill"><span>📱</span> Responsive Design</div>
+                    <div class="skill-pill"><span>⌘</span> Git</div>
+                    <div class="skill-pill"><span>🔷</span> C#</div>
+                    <div class="skill-pill"><span>🟣</span> ASP.NET Core</div>
+                    <div class="skill-pill"><span>🗄️</span> SQL Server</div>
+                    <div class="skill-pill"><span>⚡</span> JavaScript</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ ACHIEVEMENTS ============ -->
+        <section class="section">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <span class="eyebrow" data-i18n="rsWinEyebrow">دستاوردها</span>
+                    <h2 data-i18n="rsWinTitle">پروژه‌هایی که <span class="gradient-text">به نتیجه رسیدن</span></h2>
+                </div>
+                <div class="rs-wins">
+                    <article class="rs-win rs-win-hero reveal">
+                        <div class="rs-win-top"><span class="rs-num">01</span><span class="rs-live-tag"><i></i> LIVE</span></div>
+                        <h3>Radino Cafeshop</h3>
+                        <p class="rs-result"><b>نتیجه:</b> سایت فروشگاه کافه آنلاینه و محصولاتشون رو نشون می‌ده.</p>
+                        <div class="project-tags"><span>Web Design</span><span>Responsive</span></div>
+                        <a class="rs-go" href="https://caferadino.ir" target="_blank" rel="noopener noreferrer">caferadino.ir <span>↗</span></a>
+                    </article>
+                    <article class="rs-win reveal">
+                        <div class="rs-win-top"><span class="rs-num">02</span><span class="rs-live-tag"><i></i> LIVE</span></div>
+                        <h3>Tradyar</h3>
+                        <p class="rs-result"><b>نتیجه:</b> پلتفرم ابزارهای معاملاتی با اطلاعات منظم، آنلاین است.</p>
+                        <div class="project-tags"><span>Web Development</span><span>UI Design</span></div>
+                        <a class="rs-go" href="https://tradyar.ir" target="_blank" rel="noopener noreferrer">tradyar.ir <span>↗</span></a>
+                    </article>
+                    <article class="rs-win reveal">
+                        <div class="rs-win-top"><span class="rs-num">03</span><span class="rs-live-tag"><i></i> LIVE</span></div>
+                        <h3>KhoshkKon Toos</h3>
+                        <p class="rs-result"><b>نتیجه:</b> محصولات خشک‌کن زعفران با یه تجربه‌ی روان معرفی شدن.</p>
+                        <div class="project-tags"><span>ASP.NET Core</span><span>Responsive</span></div>
+                        <a class="rs-go" href="https://khoshkkontoos.ir" target="_blank" rel="noopener noreferrer">khoshkkontoos.ir <span>↗</span></a>
+                    </article>
+                    <article class="rs-win rs-win-wide reveal">
+                        <div class="rs-win-top"><span class="rs-num">04</span><span class="rs-private-tag" data-i18n="p4Status">پروژه اختصاصی</span></div>
+                        <h3 data-i18n="p4Title">سیستم حسابداری تعمیرگاه موبایل</h3>
+                        <p class="rs-result" data-i18n="p4Text">نرم‌افزاری جامع برای مدیریت سفارش‌های تعمیر، حساب مشتریان، هزینه‌ی قطعات و اجرت و گزارش‌های مالی.</p>
+                        <div class="project-tags"><span>Accounting</span><span>Dashboard</span></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CERTIFICATES ============ -->
+        <section class="section">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <span class="eyebrow" data-i18n="rsCertEyebrow">گواهینامه‌ها</span>
+                    <h2 data-i18n="rsCertTitle">۵ مدرک، <span class="gradient-text">یک مسیر</span></h2>
+                    <p data-i18n="rsCertHint">روی هر کارت بچرخون</p>
+                </div>
+                <div class="cert-grid">
+                    <div class="cert-wrap reveal"><div class="cert-card" data-src="images/certs/icdl.jpg" tabindex="0" role="button" aria-label="ICDL certificate">
+                        <div class="cert-face">
+                            <span class="cert-seal">ICDL</span>
+                            <strong>ICDL</strong>
+                            <small>International Computer Driving Licence</small>
+                            <span class="cert-hint">برای دیدن مدرک روی کارت بمون</span>
+                        </div>
+                        <div class="cert-back"><img src="images/certs/icdl.jpg" alt="ICDL certificate" loading="lazy"></div></div></div>
+                    <div class="cert-wrap reveal"><div class="cert-card" data-src="images/certs/csharp.jpg" tabindex="0" role="button" aria-label="C# certificate">
+                        <div class="cert-face">
+                            <span class="cert-seal">C#</span>
+                            <strong>C#</strong>
+                            <small>Windows Application Developer</small>
+                            <span class="cert-hint">برای دیدن مدرک روی کارت بمون</span>
+                        </div>
+                        <div class="cert-back"><img src="images/certs/csharp.jpg" alt="C# certificate" loading="lazy"></div></div></div>
+                    <div class="cert-wrap reveal"><div class="cert-card" data-src="images/certs/sql.jpg" tabindex="0" role="button" aria-label="SQL certificate">
+                        <div class="cert-face">
+                            <span class="cert-seal">SQL</span>
+                            <strong>SQL</strong>
+                            <small>SQL Server & Access database</small>
+                            <span class="cert-hint">برای دیدن مدرک روی کارت بمون</span>
+                        </div>
+                        <div class="cert-back"><img src="images/certs/sql.jpg" alt="SQL certificate" loading="lazy"></div></div></div>
+                    <div class="cert-wrap reveal"><div class="cert-card" data-src="images/certs/web.jpg" tabindex="0" role="button" aria-label="WEB certificate">
+                        <div class="cert-face">
+                            <span class="cert-seal">WEB</span>
+                            <strong>WEB</strong>
+                            <small>Web page design fundamentals</small>
+                            <span class="cert-hint">برای دیدن مدرک روی کارت بمون</span>
+                        </div>
+                        <div class="cert-back"><img src="images/certs/web.jpg" alt="WEB certificate" loading="lazy"></div></div></div>
+                    <div class="cert-wrap reveal"><div class="cert-card" data-src="images/certs/aspnet.jpg" tabindex="0" role="button" aria-label="ASP.NET certificate">
+                        <div class="cert-face">
+                            <span class="cert-seal">.NET</span>
+                            <strong>ASP.NET</strong>
+                            <small>ASP.NET Web Application</small>
+                            <span class="cert-hint">برای دیدن مدرک روی کارت بمون</span>
+                        </div>
+                        <div class="cert-back"><img src="images/certs/aspnet.jpg" alt="ASP.NET certificate" loading="lazy"></div></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ TIMELINE ============ -->
+        <section class="section">
+            <div class="container rs-timeline-wrap">
+                <div class="section-heading reveal">
+                    <span class="eyebrow" data-i18n="rsTimeEyebrow">مسیر</span>
+                    <h2 data-i18n="rsTimeTitle">از فریلنسری تا <span class="gradient-text">بنیان‌گذاری Blueberry Code</span></h2>
+                </div>
+                <ol class="rs-timeline">
+                    <li class="reveal"><span class="rs-dot"></span><small>۱۳۹۹ — ۱۴۰۳</small><h3 data-i18n="rsT1Title">فریلنسر فرانت‌اند</h3><p data-i18n="rsT1Text">سایت، داشبورد و فروشگاه برای کسب‌وکارهای کوچک.</p></li>
+                    <li class="reveal"><span class="rs-dot"></span><small>۱۴۰۳ — ۱۴۰۵</small><h3 data-i18n="rsT2Title">توسعه‌دهنده فول‌استک</h3><p data-i18n="rsT2Text">ساخت سرویس‌های سمت سرور، پنل‌های مدیریتی و یکپارچه‌سازی با پایگاه داده.</p></li>
+                    <li class="reveal is-now"><span class="rs-dot"></span><small>۱۴۰۵ — اکنون</small><h3 data-i18n="rsT3Title">بنیان‌گذار تیم Blueberry Code 👑</h3><p data-i18n="rsT3Text">تیم Blueberry Code رو راه انداختم؛ طراحی، توسعه و تحویل محصول، از ایده تا لانچ.</p></li>
+                </ol>
+                <p class="rs-end reveal" data-i18n="rsEnd">قدم بعدی: هر پروژه‌ای که تا آخرش برسه، یه داستان خوب می‌شه.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a href="index.html" class="footer-brand">Blueberry <span>Code.</span><small>BLUEBERRYCODE.IR</small></a>
+            <p>© <span id="currentYear"></span> Blueberry Code · <span data-i18n="footerText">ساخته‌شده با خلاقیت و کد.</span></p>
+            <div class="footer-links">
+                <a href="index.html" data-i18n="navHome">خانه</a>
+                <a href="index.html#portfolio" data-i18n="navPortfolio">نمونه‌کارها</a>
+                <a href="index.html#contact" data-i18n="footerContact">ارتباط</a>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" type="button" aria-label="بازگشت به بالای صفحه">↑</button>
+    <script src="script.js" defer></script>
+</body>
+</html>
